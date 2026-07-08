@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ElectroHub Login</title>
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>ELECTROHUB</h1>
+
+        <h3>Login to Your Account</h3>
+
+        {% if msg %}
+            <p style="color:red;">{{ msg }}</p>
+        {% endif %}
+
+        <form method="POST" action="/login/">
+
+            {% csrf_token %}
+
+            <input
+            type="text"
+            name="email"
+            placeholder="Enter Email"
+            required>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="/">Sign Up</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

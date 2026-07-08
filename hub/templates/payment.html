@@ -1,0 +1,45 @@
+\{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ElectroHub Payment</title>
+    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+</head>
+
+<body>
+
+<body>
+
+<div class="container">
+
+    <h1>Payment Page</h1>
+
+    <button class="back-btn" onclick="window.location.href='/address/'">
+         Back to Address
+    </button><br>
+
+    {% if msg %}
+        <p style="color:red;">{{ msg }}</p>
+    {% endif %}
+
+    <form method="POST" action="/payment/">
+
+        {% csrf_token %}
+
+        <input type="text" name="cardName" placeholder="Card Holder Name" required>
+
+        <input type="text" name="cardNumber" placeholder="Card Number" required>
+
+        <input type="text" name="expiry" placeholder="Expiry (MM/YY)" required>
+
+        <input type="password" name="cvv" placeholder="CVV" required>
+
+        <button type="submit">Pay Now</button>
+
+    </form>
+
+</div>
+
+</body>
+</body>
+</html>

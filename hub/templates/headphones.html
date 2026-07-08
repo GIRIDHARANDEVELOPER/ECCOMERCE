@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Headphones - ElectroHub</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/headphones.css' %}">
+
+
+</head>
+<body>
+    <div class="navbar">
+
+        <div class="logo">
+            <a href="/home/">ELECTROHUB</a>
+        </div>
+
+        <div class="search-box">
+            <input
+            type="text"
+            id="searchBox"
+            placeholder="Search Headphone">
+        </div>
+
+        <div class="menu">
+            <a href="/home/"><i class="fa-regular fa-house"></i> Home</a>
+            <a href="/profile/"><i class="fa-solid fa-circle-user"></i> Profile</a>
+            <a href="/cart/"><i class="fa-solid fa-cart-arrow-down"></i> Cart</a>
+            <a href="/logout/"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+
+    </div>
+    <div class="banner">
+
+        <h1><i class="fa-solid fa-headphones"></i>Headphone Collection</h1>
+
+        <p>Latest Headphones at Best Prices</p>
+
+    </div>
+    <div class="container">
+        <h2 class="title">Headphones</h2>
+        <div class="products">
+           <div class="card">
+
+                <h3>Boat Rockerz 450</h3>
+
+
+
+
+                <p class="price">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>1999
+                </p>
+
+                <p> 40 mm Dynamic Drivers |Version 5.0</p>
+
+                <button
+                class="details-btn"
+                onclick="details('boat-details')">
+                    View Details
+                </button>
+
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="Boat Rockerz 450">
+                    <input type="hidden" name="brand" value="Boat">
+                    <input type="hidden" name="price" value="1999">
+                    <input type="hidden" name="image" value="{% static 'images/boat.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        buynow
+                    </button>
+                </form>
+
+            </div>
+
+           <div class="card">
+
+                <h3>Jbl</h3>
+
+                <p class="price">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>4999
+                </p>
+
+                <p> Active Noise Cancellation (ANC) |Version 5.0</p>
+
+                <button
+                class="details-btn"
+                onclick="details('jbl-details')">
+                    View Details
+                </button>
+
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="jbl">
+                    <input type="hidden" name="brand" value="Jbl">
+                    <input type="hidden" name="price" value="4999">
+                    <input type="hidden" name="image" value="{% static 'images/jbl.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        buynow
+                    </button>
+                </form>
+
+            </div>
+            <div class="card">
+
+                <h3>Realme Buds Air 6</h3>
+
+                <p class="price">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>2999
+                </p>
+
+                <p> Active Noise Cancellation (ANC) |Version 5.3</p>
+
+                <button
+                class="details-btn"
+                onclick="details('realme-details')">
+                    View Details
+                </button>
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="Realme buds air">
+                    <input type="hidden" name="brand" value="realme">
+                    <input type="hidden" name="price" value="2999">
+                    <input type="hidden" name="image" value="{% static 'images/realme.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        buynow
+                    </button>
+                </form>
+
+
+
+            </div>
+            <div class="card">
+
+                <h3>Sony WH-CH720N</h3>
+
+                <p class="price">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>8999
+                </p>
+
+                <p> Active Noise Cancellation (ANC) |Version 5.2</p>
+
+                <button
+                class="details-btn"
+                onclick="details('sony-details')">
+                    View Details
+                </button>
+
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="Sony WH-CH720N">
+                    <input type="hidden" name="brand" value="sony">
+                    <input type="hidden" name="price" value="8999">
+                    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        buynow
+                    </button>
+                </form>
+
+            </div>
+        </div>
+         <button
+            class="back-btn"
+            onclick="window.location.href='/home/'">
+            Back To Home
+        </button>
+
+    </div>
+    <footer>
+
+            <h3>ELECTROHUB</h3>
+
+            <p>Your Trusted Electronics Store</p>
+
+            <p><i class="fa-solid fa-envelope"></i> support@electrohub.com</p>
+
+            <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+
+            <p><i class="fa-regular fa-copyright"></i> 2026 ElectroHub. All Rights Reserved.</p>
+
+    </footer>
+
+<!--<script src="{% static 'js/headphones.js' %}"></script>-->
+
+</body>
+</html>

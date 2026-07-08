@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JBL Tune 760NC</title>
+    <link rel="stylesheet" href="{% static 'css/jbldetails.css' %}">
+
+
+
+</head>
+<body>
+
+
+<div class="navbar">
+    <h1>ELECTROHUB</h1>
+</div>
+
+<div class="container">
+
+<!--    <img src="jbl.png">-->
+    <img src="{% static 'assests/images/jbl.png'%}">
+
+    <h2>JBL Tune 760NC</h2>
+
+    <p><b>Price :</b> ₹4,999</p>
+    <p><b>Color :</b> Blue</p>
+    <p><b>Bluetooth :</b> Version 5.0</p>
+    <p><b>Battery Backup :</b> Up to 50 Hours</p>
+    <p><b>Noise Cancellation :</b> Active Noise Cancellation (ANC)</p>
+    <p><b>Driver Size :</b> 40 mm Dynamic Drivers</p>
+    <p><b>Microphone :</b> Built-in Mic</p>
+    <p><b>Fast Charging :</b> 5 Min Charge = 2 Hours Playback</p>
+    <p><b>Connectivity :</b> Bluetooth & AUX</p>
+    <p><b>Warranty :</b> 1 Year</p>
+
+    	<form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="Sony WH-CH720N">
+    <input type="hidden" name="brand" value="Sony">
+    <input type="hidden" name="price" value="8999">
+    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+
+    	<button onclick="window.location.href='/headphones/'">
+        	Back
+    	</button>
+
+</div>
+
+</body>
+</html>

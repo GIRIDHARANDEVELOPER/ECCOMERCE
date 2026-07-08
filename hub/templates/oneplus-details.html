@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OnePlus 13 Details</title>
+    <link rel="stylesheet" href="{% static 'css/oneplusdetails.css' %}">
+
+
+</head>
+<body>
+
+<div class="navbar">
+    <h1>ELECTROHUB</h1>
+</div>
+
+<div class="container">
+
+    <img src="{% static 'assests/images/oneplus.png'%}">
+
+    <h2>OnePlus 13</h2>
+
+    <p><b>Price :</b> ₹64,999</p>
+    <p><b>Color :</b> Green</p>
+    <p><b>Storage :</b> 256GB</p>
+    <p><b>Camera :</b> 50MP Triple Camera</p>
+    <p><b>Display :</b> 6.8 Inch AMOLED</p>
+    <p><b>Battery :</b> 6000mAh</p>
+    <p><b>Processor :</b> Snapdragon 8 Elite</p>
+    <p><b>Operating System :</b> Android 15</p>
+    <p><b>Fast Charging :</b> 100W</p>
+    <p><b>Warranty :</b> 1 Year</p>
+
+	<form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="Sony WH-CH720N">
+    <input type="hidden" name="brand" value="Sony">
+    <input type="hidden" name="price" value="8999">
+    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+
+    <button onclick="window.location.href='/mobiles/'">
+        Back
+    </button>
+
+
+</div>
+<script src="{% static 'js/details.js' %}"></script>
+</body>
+</html>

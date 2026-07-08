@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ASUS VivoBook</title>
+    <link rel="stylesheet" href="{% static 'css/asusdetails.css' %}">
+
+</head>
+<body>
+
+<div class="navbar">
+    <h1>ELECTROHUB</h1>
+</div>
+
+<div class="container">
+
+    <img src="{% static 'assests/images/asus.png'%}">
+
+    <h2>ASUS VivoBook</h2>
+
+    <p><b>Price :</b> ₹52,000</p>
+    <p><b>Processor :</b> Intel Core i5 13th Gen</p>
+    <p><b>RAM :</b> 16GB</p>
+    <p><b>Storage :</b> 512GB SSD</p>
+    <p><b>Display :</b> 15.6 Inch Full HD</p>
+    <p><b>Color :</b> Gray</p>
+    <p><b>Graphics :</b> Intel Iris Xe</p>
+    <p><b>Operating System :</b> Windows 11</p>
+    <p><b>Battery Backup :</b> Up to 8 Hours</p>
+    <p><b>Warranty :</b> 1 Year</p>
+
+    <form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="ASUS VivoBook">
+    <input type="hidden" name="brand" value="asus">
+    <input type="hidden" name="price" value="52,000">
+    <input type="hidden" name="image" value="{% static 'images/asus.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+
+    <button onclick="window.location.href='/laptops/'">
+        Back
+    </button>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Samsung Galaxy S25 Details</title>
+    <link rel="stylesheet" href="{% static 'css/samsungdetails.css' %}">
+
+</head>
+<body>
+
+<div class="navbar">
+    <h1>ELECTROHUB</h1>
+</div>
+
+<div class="container">
+
+    <img src="{% static 'assests/images/samsung.png'%}">
+
+    <h2>Samsung Galaxy S25</h2>
+
+    <p><b>Price :</b> ₹74,999</p>
+    <p><b>Color :</b> Blue</p>
+    <p><b>Storage :</b> 256GB</p>
+    <p><b>Camera :</b> 50MP Triple Camera</p>
+    <p><b>Display :</b> 6.2 Inch Dynamic AMOLED</p>
+    <p><b>Battery :</b> 4000mAh</p>
+    <p><b>Processor :</b> Snapdragon 8 Elite</p>
+    <p><b>Operating System :</b> Android 15</p>
+    <p><b>Warranty :</b> 1 Year</p>
+
+    	<form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="Sony WH-CH720N">
+    <input type="hidden" name="brand" value="Sony">
+    <input type="hidden" name="price" value="8999">
+    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+
+    	<button onclick="window.location.href='/mobiles/'">
+        	Back
+    	</button>
+
+</div>
+
+</body>
+</html>

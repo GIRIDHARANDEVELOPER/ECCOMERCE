@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ElectroHub Home</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h1>ELECTROHUB</h1>
+
+    <input type="text" id="searchBox" placeholder="Search Products">
+
+    <div class="menu">
+
+        <a href="/profile/">
+            <i class="fa-solid fa-circle-user"></i> My Profile
+        </a>
+
+        <a href="/cart/">
+            <i class="fa-solid fa-box"></i> Cart
+        </a>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="banner">
+
+        <h2>Welcome {{ username }}</h2>
+
+        <p>Best Deals on Mobiles, Laptops and Headphones</p>
+
+        <p>Up to 50% OFF on Electronics</p>
+
+    </div>
+
+    <button onclick="searchCategory()">
+        Search
+    </button>
+
+    <div class="section">
+
+        <h2>Categories</h2>
+
+        <button onclick="location.href='/mobiles/'">
+            <i class="fa-solid fa-mobile"></i> Mobiles
+        </button>
+
+        <button onclick="location.href='/laptops/'">
+            <i class="fa-solid fa-laptop"></i> Laptops
+        </button>
+
+        <button onclick="location.href='/headphones/'">
+            <i class="fa-solid fa-headphones"></i> Headphones
+        </button>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Why Choose ElectroHub?</h2>
+
+        <p><i class="fa-solid fa-check"></i> Quality Products</p>
+        <p><i class="fa-solid fa-check"></i> Secure Payments</p>
+        <p><i class="fa-solid fa-check"></i> Fast Delivery</p>
+        <p><i class="fa-solid fa-check"></i> 24/7 Customer Support</p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Customer Support</h2>
+
+        <p>Email : support@electrohub.com</p>
+        <p>Phone : +91 98765 43210</p>
+        <p>Location : Chennai, Tamil Nadu</p>
+
+    </div>
+
+    <a href="/logout/">
+        <button>Logout</button>
+    </a>
+
+</div>
+
+<footer>
+
+    <h2>ELECTROHUB</h2>
+
+    <p>Your Trusted Electronics Shopping Store</p>
+
+    <br>
+
+    <a href="/home/">Home</a>
+    <a href="/mobiles/">Mobiles</a>
+    <a href="/laptops/">Laptops</a>
+    <a href="/headphones/">Headphones</a>
+    <a href="/cart/">Cart</a>
+
+    <br><br>
+
+    <p><i class="fa-solid fa-envelope"></i> support@electrohub.com</p>
+    <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+
+    <p><i class="fa-solid fa-copyright"></i> 2026 ElectroHub. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

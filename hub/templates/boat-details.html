@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Boat Rockerz 450</title>
+    <link rel="stylesheet" href="{% static 'css/boatdetails.css' %}">
+
+
+</head>
+<body>
+
+<div class="navbar">
+    <h1>ELECTROHUB</h1>
+</div>
+
+<div class="container">
+
+    <img src="{% static 'assests/images/boat.png'%}">
+
+    <h2>Boat Rockerz 450</h2>
+
+    <p><b>Price :</b> ₹1,999</p>
+    <p><b>Color :</b> Black</p>
+    <p><b>Bluetooth :</b> Version 5.0</p>
+    <p><b>Battery Backup :</b> Up to 30 Hours</p>
+    <p><b>Driver Size :</b> 40 mm Dynamic Drivers</p>
+    <p><b>Foldable Design :</b> Yes</p>
+    <p><b>Microphone :</b> Built-in Mic</p>
+    <p><b>Charging Time :</b> 3 Hours</p>
+    <p><b>Connectivity :</b> Bluetooth & AUX</p>
+    <p><b>Warranty :</b> 1 Year</p>
+
+    <form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="Sony WH-CH720N">
+    <input type="hidden" name="brand" value="Sony">
+    <input type="hidden" name="price" value="8999">
+    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+
+    <button onclick="window.location.href='/headphones/'">
+        Back
+    </button>
+
+</div>
+<script src="{% static 'js/details.js' %}"></script>
+
+</body>
+</html>

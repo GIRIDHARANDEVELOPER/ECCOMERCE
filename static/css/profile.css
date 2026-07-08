@@ -1,0 +1,56 @@
+ body{
+            font-family:Arial,sans-serif;
+            background:linear-gradient(to right,#e3f2fd,#ffffff);
+            margin:0;
+        }
+
+        .navbar{
+            background:rgb(117, 117, 116);
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+        .profile-box{
+            width:500px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+            text-align:center;
+        }
+
+        .profile-pic{
+            font-size:80px;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid gray;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:10px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:rgb(11, 81, 11);
+        }
+
+        footer{
+            background:rgb(117, 117, 116);
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:30px;
+        }

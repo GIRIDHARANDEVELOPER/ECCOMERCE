@@ -1,0 +1,37 @@
+body{
+    font-family:Arial;
+    text-align:center;
+    margin-top:100px;
+    background:#f2f2f2;   /* or keep your preferred background */
+}
+
+.box{
+    background:white;
+    width:500px;
+    margin:auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h1{
+    color:green;
+}
+
+button{
+    background:rgb(3,44,3);
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:green;
+}
+
+a{
+    text-decoration:none;
+}

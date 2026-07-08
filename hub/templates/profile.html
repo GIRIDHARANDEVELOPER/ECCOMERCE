@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - ElectroHub</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>ELECTROHUB</h1>
+    </div>
+
+    <div class="profile-box">
+
+        <div class="profile-pic"><i class="fa-solid fa-circle-user"></i></div>
+
+        <h2>My Profile</h2>
+
+        {% if msg %}
+            <p style="color:red;">{{ msg }}</p>
+        {% endif %}
+
+        <form method="POST" action="/profile/">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter Name"
+                value="{{ user.username }}">
+
+            <input
+                type="email"
+                name="email"
+                value="{{ user.email }}"
+                readonly>
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Enter Phone Number"
+                value="{{ user.phone }}">
+
+            <input
+                type="text"
+                name="address"
+                placeholder="Enter Address"
+                value="{{ user.address }}">
+
+            <br>
+
+            <button type="submit">
+                Save Profile
+            </button>
+
+        </form>
+
+        <br>
+
+        <button onclick="window.location.href='/home/'">
+            Back To Home
+        </button>
+
+    </div>
+
+    <footer>
+        <p>© 2026 ElectroHub. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

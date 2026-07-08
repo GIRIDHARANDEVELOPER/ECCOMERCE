@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ElectroHub Address</title>
+    <link rel="stylesheet" href="{% static 'css/address.css' %}">
+</head>
+
+<body>
+<body>
+
+<div class="container">
+
+    <h1>Delivery Address</h1>
+
+    <button class="back-btn" onclick="window.location.href='/cart/'">
+         Back to Cart
+    </button>
+
+    {% if msg %}
+        <p style="color:red;">{{ msg }}</p>
+    {% endif %}
+
+    <form method="POST" action="/address/">
+
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="text" name="mobile" placeholder="Mobile Number" required>
+
+        <input type="text" name="pincode" placeholder="Pincode" required>
+
+        <input type="text" name="address" placeholder="Address" required>
+
+        <input type="text" name="city" placeholder="City">
+
+        <input type="text" name="state" placeholder="State">
+
+        <button type="submit">Continue to Payment</button>
+
+    </form>
+
+</div>
+
+</body>
+</body>
+
+<</html>

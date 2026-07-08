@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>iPhone 15 Details</title>
+    <link rel="stylesheet" href="{% static 'css/iphone.css' %}">
+
+
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>ELECTROHUB</h1>
+    </div>
+
+    <div class="container">
+
+        <img src="{% static 'assests/images/iphone.png'%}">
+
+        <h2>iPhone 15</h2>
+
+        <p><b>Price :</b> ₹79,999</p>
+        <p><b>Color :</b> Black</p>
+        <p><b>Storage :</b> 128GB</p>
+        <p><b>Camera :</b> 48MP Main Camera</p>
+        <p><b>Display :</b> 6.1 Inch Super Retina XDR</p>
+        <p><b>Battery :</b> 3349mAh</p>
+        <p><b>Processor :</b> A16 Bionic Chip</p>
+        <p><b>Warranty :</b> 1 Year</p>
+
+
+        <form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="Sony WH-CH720N">
+    <input type="hidden" name="brand" value="Sony">
+    <input type="hidden" name="price" value="8999">
+    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+        <button onclick="window.location.href='/mobiles/'">
+        	Back
+    	</button>
+
+    </div>
+    <script src="{% static 'js/details.js' %}"></script>
+</body>
+</html>

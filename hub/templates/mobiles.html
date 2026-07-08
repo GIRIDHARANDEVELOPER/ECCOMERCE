@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ElectroHub - Mobiles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/mobiles.css' %}">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <a href="/home/">ELECTROHUB</a>
+        </div>
+
+        <div class="search-box">
+            <input
+            type="text"
+            id="searchBox"
+            placeholder="Search Headphone">
+        </div>
+
+        <div class="menu">
+            <a href="/home/"><i class="fa-regular fa-house"></i> Home</a>
+            <a href="/profile/"><i class="fa-solid fa-circle-user"></i> Profile</a>
+            <a href="/cart/"><i class="fa-solid fa-cart-arrow-down"></i> Cart</a>
+            <a href="/logout/"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+
+    </div>
+
+    <div class="banner">
+
+        <h1><i class="fa-solid fa-mobile"></i>Mobile Collection</h1>
+
+        <p>Latest Smartphones at Best Prices</p>
+
+    </div>
+
+    <div class="container">
+
+        <h2 class="title">
+            Our Mobiles
+        </h2>
+
+        <div class="products">
+
+            <div class="card">
+
+                <h3>iPhone 15</h3>
+
+                <p class="price">
+                    ₹79,999
+                </p>
+
+                <p>128GB | A16 Bionic Chip</p>
+
+                <button
+                class="details-btn"
+                onclick="details('iphone-details')">
+                    View Details
+                </button>
+
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="iphone 15">
+                    <input type="hidden" name="brand" value="apple">
+                    <input type="hidden" name="price" value="79,000">
+                    <input type="hidden" name="image" value="{% static 'images/iphone.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        buynow
+                    </button>
+                </form>
+
+
+            </div>
+
+            <div class="card">
+
+                <h3>Samsung Galaxy S24</h3>
+
+                <p class="price">
+                    ₹69,999
+                </p>
+
+                <p>256GB | AI Features</p>
+
+                <button
+                class="details-btn"
+                onclick="details('samsung-details')">
+                    View Details
+                </button>
+
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="Sony WH-CH720N">
+                    <input type="hidden" name="brand" value="sony">
+                    <input type="hidden" name="price" value="8999">
+                    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        buynow
+                    </button>
+                </form>
+
+
+            </div>
+
+            <div class="card">
+
+                <h3>OnePlus 13</h3>
+
+                <p class="price">
+                    ₹64,999
+                </p>
+
+                <p>256GB | Snapdragon</p>
+
+                <button
+                class="details-btn"
+                onclick="details('oneplus-details')">
+                    View Details
+                </button>
+
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="Sony WH-CH720N">
+                    <input type="hidden" name="brand" value="sony">
+                    <input type="hidden" name="price" value="8999">
+                    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        buynow
+                    </button>
+                </form>
+
+
+            </div>
+
+            <div class="card">
+
+                <h3>Redmi Note 14 Pro</h3>
+
+                <p class="price">
+                    ₹29,999
+                </p>
+
+                <p>256GB | 200MP Camera</p>
+
+                <button
+                class="details-btn"
+                onclick="details('redmi-details')">
+                    View Details
+                </button>
+
+                <form action="/buynow/" method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="productName" value="Sony WH-CH720N">
+                    <input type="hidden" name="brand" value="sony">
+                    <input type="hidden" name="price" value="8999">
+                    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+                    <button type="submit" class="buy-btn">
+                        Buynow
+                    </button>
+                </form>
+
+
+            </div>
+
+        </div>
+
+        <button
+            class="back-btn"
+            onclick="window.location.href='/home/'">
+            Back To Home
+        </button>
+
+    </div>
+
+    <footer>
+
+        <h3>ELECTROHUB</h3>
+
+        <p>Your Trusted Electronics Store</p>
+
+        <p><i class="fa-solid fa-envelope"></i> support@electrohub.com</p>
+
+        <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+
+        <p><i class="fa-regular fa-copyright"></i> 2026 ElectroHub. All Rights Reserved.</p>
+
+    </footer>
+
+<script src="{% static 'js/mobiles.js' %}"></script>
+
+</body>
+</html>

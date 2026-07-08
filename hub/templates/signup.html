@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>ElectroHub Sign Up</title>
+
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <h1>ELECTROHUB</h1>
+
+    <h3>Create Account</h3>
+
+    {% if msg %}
+        <p style="color:red;">{{ msg }}</p>
+    {% endif %}
+
+    <form method="POST" action="/signup/">
+
+        {% csrf_token %}
+
+        <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Enter Username"
+        required>
+
+        <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter Email"
+        required>
+
+        <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter Password"
+        required>
+
+        <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        placeholder="Confirm Password"
+        required>
+
+        <button type="submit">
+            Sign Up
+        </button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="/login/">Login</a>
+    </p>
+
+</div>
+
+<script src="{% static 'js/signup.js' %}"></script>
+
+</body>
+</html>

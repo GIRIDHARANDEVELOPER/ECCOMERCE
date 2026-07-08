@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ElectroHub Cart</title>
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<button class="back-btn" onclick="window.location.href='/home/'">
+    Back to Home
+</button>
+
+<br><br>
+
+
+
+{% if cartItems %}
+
+<table border="1" cellpadding="10">
+...
+</table>
+
+<br>
+
+<h3>Total : ₹{{ total }}</h3>
+
+<a href="/address/">
+    <button>Place Order</button>
+</a>
+
+{% else %}
+
+<p>Your cart is empty</p>
+
+{% endif %}
+</body>
+</html>

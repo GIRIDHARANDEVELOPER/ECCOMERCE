@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redmi Note 14 Details</title>
+    <link rel="stylesheet" href="{% static 'css/redmidetails.css' %}">
+
+
+</head>
+<body>
+
+<div class="navbar">
+    <h1>ELECTROHUB</h1>
+</div>
+
+<div class="container">
+
+    <img src="{% static 'assests/images/redmi.png'%}">
+
+    <h2>Redmi Note 14</h2>
+
+    <p><b>Price :</b> ₹24,999</p>
+    <p><b>Color :</b> Gray</p>
+    <p><b>Storage :</b> 128GB</p>
+    <p><b>Camera :</b> 108MP Camera</p>
+    <p><b>Display :</b> 6.67 Inch AMOLED</p>
+    <p><b>Battery :</b> 5500mAh</p>
+    <p><b>Processor :</b> MediaTek Dimensity</p>
+    <p><b>Operating System :</b> Android 15</p>
+    <p><b>Fast Charging :</b> 67W</p>
+    <p><b>Warranty :</b> 1 Year</p>
+
+    	<form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="Sony WH-CH720N">
+    <input type="hidden" name="brand" value="Sony">
+    <input type="hidden" name="price" value="8999">
+    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+
+    	<button onclick="window.location.href='/mobiles/'">
+        	Back
+    	</button>
+
+</div>
+
+</body>
+</html>

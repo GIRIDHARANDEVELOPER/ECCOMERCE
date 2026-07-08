@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Realme Buds Air 6</title>
+    <link rel="stylesheet" href="{% static 'css/realmedetails.css' %}">
+
+</head>
+<body>
+
+<div class="navbar">
+    <h1>ELECTROHUB</h1>
+</div>
+
+<div class="container">
+
+    <img src="{% static 'assests/images/realme.png'%}">
+
+    <h2>Realme Buds Air 6</h2>
+
+    <p><b>Price :</b> ₹2,999</p>
+    <p><b>Color :</b> White</p>
+    <p><b>Bluetooth :</b> Version 5.3</p>
+    <p><b>Battery Backup :</b> Up to 40 Hours</p>
+    <p><b>Noise Cancellation :</b> Active Noise Cancellation (ANC)</p>
+    <p><b>Driver Size :</b> 12.4 mm Dynamic Bass Driver</p>
+    <p><b>Water Resistance :</b> IP55 Rating</p>
+    <p><b>Fast Charging :</b> 10 Min Charge = 7 Hours Playback</p>
+    <p><b>Warranty :</b> 1 Year</p>
+
+    	<form action="/addtocart/" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="productName" value="Sony WH-CH720N">
+    <input type="hidden" name="brand" value="Sony">
+    <input type="hidden" name="price" value="8999">
+    <input type="hidden" name="image" value="{% static 'images/sony.png' %}">
+
+    <button type="submit">
+        Add To Cart
+    </button>
+</form>
+
+    	<button onclick="window.location.href='/headphones/'">
+        	Back
+    	</button>
+</div>
+
+</body>
+</html>
